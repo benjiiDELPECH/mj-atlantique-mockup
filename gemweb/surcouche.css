@@ -445,3 +445,93 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
   #main :is(#actif, #reprise) .downloadDoc div.t-data-grid > TABLE.t-data-grid TBODY TR{ flex-wrap:wrap; gap:0 16px; padding:4px 0 8px !important; }
   #main :is(#actif, #reprise) .downloadDoc div.t-data-grid > TABLE.t-data-grid TBODY TD.dateCreation{ flex-basis:100%; padding-left:54px !important; font-size:12px !important; }
 }
+
+/* 12.8 Dernières icônes de Gemweb redessinées dans la charte : flèches de tri, plan et loupe de la liste,
+   choix de la langue, pastille orange des encadrés de la colonne de droite. Liens et textes inchangés. */
+:root{
+  --mj-i-sort:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 9l4-4 4 4M8 15l4 4 4-4'/%3E%3C/svg%3E");
+  --mj-i-sort-asc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6-6 6 6'/%3E%3C/svg%3E");
+  --mj-i-sort-desc:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+}
+/* flèches de tri : l'image de Gemweb garde sa place ; le remplissage à gauche la pousse hors de sa boîte,
+   seul le fond masqué reste visible. La colonne triée est en gras, avec une seule flèche. */
+#main TABLE.t-data-grid THEAD TH img.t-sort-icon{
+  box-sizing:border-box; width:12px !important; height:12px !important; padding:0 0 0 12px !important;
+  background:currentColor !important; -webkit-mask:var(--mj-i-sort) center/contain no-repeat; mask:var(--mj-i-sort) center/contain no-repeat; }
+#main TABLE.t-data-grid THEAD TH.t-sort-column-ascending img.t-sort-icon{ opacity:1 !important; -webkit-mask-image:var(--mj-i-sort-asc); mask-image:var(--mj-i-sort-asc); }
+#main TABLE.t-data-grid THEAD TH.t-sort-column-descending img.t-sort-icon{ opacity:1 !important; -webkit-mask-image:var(--mj-i-sort-desc); mask-image:var(--mj-i-sort-desc); }
+#main TABLE.t-data-grid THEAD TH:is(.t-sort-column-ascending, .t-sort-column-descending) a{ font-weight:600; }
+/* liste : loupe retirée devant le titre, épingle de la charte au lieu du globe après le code postal */
+#main TABLE.t-data-grid TBODY TD.libelle a img.imageTango{ display:none !important; }
+#main TABLE.t-data-grid TBODY TD.bienCodePostal a img{
+  box-sizing:border-box; width:16px !important; height:16px !important; padding:0 0 0 16px !important; margin:0 !important;
+  background:currentColor !important; -webkit-mask:var(--mj-i-pin) center/contain no-repeat; mask:var(--mj-i-pin) center/contain no-repeat; }
+/* langue (liste et fiche des reprises) : FR / EN au lieu des drapeaux */
+#main .langChoice{ display:flex; gap:6px; margin:0 0 10px; }
+#main .langChoice a img{ display:none !important; }
+#main .langChoice a{
+  display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:26px; padding:0 8px; box-sizing:border-box;
+  border:1px solid var(--mj-line); font:600 11px/1 var(--mj-sans); letter-spacing:.8px; text-decoration:none !important; }
+#main .langChoice a:hover{ border-color:var(--mj-navy-l); background:var(--mj-soft); }
+#main .langChoice a[href*="tofrench"]::after{ content:"FR"; }
+#main .langChoice a[href*="toenglish"]::after{ content:"EN"; }
+/* encadrés « Certification » et « Questionnaire qualité » : sans la pastille orange, comme les autres rubriques */
+#sidebar h1 > img.imageTango{ display:none !important; }
+
+/* 12.9 Fiches des listes : toute la fiche ouvre l'annonce (le lien du titre est étendu à la fiche),
+   le lien du plan reste cliquable au-dessus. */
+#main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TR, #main #reprise TABLE#actifReprise TBODY TR{ position:relative; }
+#main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.libelle a::after,
+#main #reprise TABLE#actifReprise TBODY TD.libelle a::after{ content:""; position:absolute; inset:0; }
+#main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.bienCodePostal a{ position:relative; z-index:1; }
+
+/* 12.10 Liste des actifs sur téléphone : les mêmes fiches qu'en grand écran, une par ligne,
+   au lieu du tableau à bandeau bleu de la section 10. */
+@media (max-width:860px){
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid{ border:0 !important; border-collapse:separate; }
+  /* barre « Trier par » des deux listes : des pastilles côte à côte, la colonne triée encadrée en bleu */
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TR, #main #reprise TABLE#actifReprise THEAD TR{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:none !important; margin:0 0 14px; padding:0 0 14px; border-bottom:1px solid var(--mj-line); }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TR::before, #main #reprise TABLE#actifReprise THEAD TR::before{
+    content:"Trier par :"; flex-basis:100%; margin:0; font:600 12px/1 var(--mj-sans); letter-spacing:.6px; text-transform:uppercase; color:var(--mj-mid); }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TH, #main #reprise TABLE#actifReprise THEAD TH{
+    display:flex; flex:none; width:auto !important; align-items:center; padding:0 0 0 12px !important; border:1px solid var(--mj-line) !important; background:#fff !important; font:14px/1.2 var(--mj-sans) !important; white-space:nowrap; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TH + TH::before, #main #reprise TABLE#actifReprise THEAD TH + TH::before{ content:none; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TH, #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TH *{ color:var(--mj-navy-l) !important; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TH a, #main #reprise TABLE#actifReprise THEAD TH a{ min-height:42px; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TH a + a, #main #reprise TABLE#actifReprise THEAD TH a + a{ padding:0 10px 0 5px; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid THEAD TH:is(.t-sort-column-ascending, .t-sort-column-descending),
+  #main #reprise TABLE#actifReprise THEAD TH:is(.t-sort-column-ascending, .t-sort-column-descending){ border-color:var(--mj-navy-l) !important; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TR, #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TR.pair, #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TR.impair{
+    display:grid; grid-template-columns:minmax(0,1fr) max-content; grid-template-areas:"lib lib" "type est" "cp est"; gap:6px 14px; align-content:start;
+    padding:16px 18px; background:#fff !important; border:0 !important; outline:1px solid var(--mj-line); outline-offset:-1px; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD{ padding:0 !important; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.libelle{ grid-area:lib; font:400 17px/1.35 var(--mj-serif); }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.libelle a, #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.libelle a *{ color:var(--mj-navy) !important; text-decoration:none !important; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.regActifSousTypeLib{ grid-area:type; font:600 11px/1.3 var(--mj-sans); letter-spacing:.7px; text-transform:uppercase; color:var(--mj-mid); }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.regActifSousTypeLib abbr{ text-decoration:none; border:0; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.bienCodePostal{ grid-area:cp; font-size:14px; line-height:1.4; color:var(--mj-ink); }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.monEstimation{ grid-area:est; align-self:end; text-align:right; font:600 16px/1.25 var(--mj-serif); color:var(--mj-navy); white-space:nowrap; }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.monEstimation::before{ content:"Estimation"; display:block; margin-bottom:2px; font:600 11px/1.3 var(--mj-sans); letter-spacing:.7px; text-transform:uppercase; color:var(--mj-mid); }
+  #main #actif .webinfoContent > div.t-data-grid > TABLE.t-data-grid TBODY TD.monEstimation span{ text-align:right !important; }
+}
+
+/* 12.11 Téléphone : chaque lien isolé offre une zone d'au moins 44 px de haut pour le doigt.
+   Les liens pris dans une phrase gardent leur place : la zone s'étend sans décaler le texte (marges négatives). */
+@media (max-width:860px){
+  #main TABLE.t-data-grid THEAD TH a{ display:inline-flex; align-items:center; min-height:44px; vertical-align:middle; }
+  #main TABLE.t-data-grid THEAD TH a + a{ padding:0 8px 0 5px; }
+  #main TABLE.t-data-grid TBODY TD.bienCodePostal a{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; margin:-14px -12px -14px -8px; vertical-align:middle; }
+  #main h1 a.rssActif{ width:44px; height:44px; margin:-13px -13px -13px -7px; -webkit-mask-size:18px 18px; mask-size:18px 18px; }
+  #main .langChoice a{ min-width:48px; height:44px; }
+  #previous_actif a, #next_actif a{ padding-top:12px; padding-bottom:12px; }
+  #previous_actif a::before, #next_actif a::after{ top:12px; }
+  #reseauxSociaux a.shareButton{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; font-size:24px; }
+  #reseauxSociaux a.shareButton:first-child{ margin-left:-9px; }
+  #main .webinfoContent a[href*="catdocrepreneur:fermer"]{ padding:12px 0; margin:0; }
+  #main a[href^="mailto:"], #main #valuePojo a[href*="maps.google"], #sidebar form div.field > a, #sidebar .freeInfo > p > a:only-child, #footer-wrap a{ display:inline-block; padding-top:12px; padding-bottom:12px; margin-top:-12px; margin-bottom:-12px; }
+  #main #valuePojo a[href*="maps.google"]{ display:inline-flex; }
+  #sidebar ul.sidemenu li a{ padding-top:12px; padding-bottom:12px; }
+  #footer-wrap p{ line-height:2.1; }
+}
