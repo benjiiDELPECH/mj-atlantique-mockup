@@ -43,6 +43,10 @@ for img in $(cat "${PAGES[@]}" | grep -oE 'v/img/[A-Za-z0-9_.-]+' | sort -u); do
   cp "$img" "$DIST/$img"
 done
 cp -R apercu "$DIST/apercu"
+# Surcouche CSS de l'ancien site Gemweb (www.mj-atlantique.fr l'importe depuis
+# https://mj-atlantique.pages.dev/gemweb/surcouche.css) : jamais absente du déploiement.
+mkdir -p "$DIST/gemweb"
+cp gemweb/surcouche.css "$DIST/gemweb/surcouche.css"
 
 # En-têtes : noindex toujours sur *.pages.dev (prod et previews) ; sur le domaine
 # public aussi, tant que INDEXABLE=1 n'est pas passé explicitement (la vitrine
@@ -90,4 +94,7 @@ for f in "${PAGES[@]}"; do
     echo "ECHEC : masquage data-a-fournir absent de $DIST/$f" >&2; exit 1
   fi
 done
+if [ ! -s "$DIST/gemweb/surcouche.css" ]; then
+  echo "ECHEC : surcouche Gemweb absente ou vide dans $DIST" >&2; exit 1
+fi
 echo "OK : $DIST prêt (SITE=$SITE, INDEXABLE=${INDEXABLE:-0})"

@@ -1,0 +1,320 @@
+/* Surcouche www.mj-atlantique.fr — importée par le bloc d'en-tête 223 de Gemweb ; source : charte-gemweb.css + ajouts datés. Ne pas éditer dist/. */
+
+/* Charte graphique de la SCP Delphine Raymond, posée sur le site Gemweb actuel.
+   Mêmes couleurs que la maquette validée : bleu marine, blanc, filets or.
+   L'or ne sert qu'en filet fin, jamais en aplat ni pour du texte.
+   Polices du poste du visiteur, aucun appel à un autre site.
+   Mode d'emploi : MODE-EMPLOI.txt. */
+
+:root{
+  --mj-navy:#001656; --mj-navy-d:#020046; --mj-navy-l:#0a2e7a;
+  --mj-gold:#b8923f;
+  --mj-ink:#1a2230; --mj-mid:#4f5968;
+  --mj-soft:#f4f6f9; --mj-line:#dfe4ec;
+  --mj-sans:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mj-serif:Georgia,'Times New Roman',serif;
+}
+
+/* 1. Page */
+html{ -webkit-text-size-adjust:100%; }
+body{ background:var(--mj-soft) !important; margin:0 !important; font:15px/1.6 var(--mj-sans) !important; color:var(--mj-ink) !important; text-align:left !important; }
+#wrap{ width:auto !important; max-width:1120px; margin:0 auto !important; background:#fff !important; box-shadow:0 1px 4px rgba(0,22,86,.10); }
+#top-bg{ display:none !important; }
+#content-wrap{ width:auto !important; margin:0 !important; padding:0 32px 8px !important; overflow:hidden; }
+
+/* 2. En-tête */
+#header{ width:auto !important; background:var(--mj-navy) !important; border-bottom:2px solid var(--mj-gold); color:#fff; }
+#header-content{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px; padding:26px 32px !important; }
+#header-content > p{ display:none; }
+#header-title{ margin:0 !important; padding:0 !important; line-height:1.25 !important; }
+#header-title br{ display:none; }
+#header-title, #header-title *{ color:#fff !important; font-family:var(--mj-serif) !important; font-weight:400 !important; text-align:left !important; }
+#header-title .mj-nom{ display:block; font-size:30px !important; letter-spacing:.2px; }
+#header-title .mj-fonction{ display:block; margin-top:4px; font:600 12px/1.3 var(--mj-sans) !important; letter-spacing:1.6px; text-transform:uppercase; color:#dbe3f5 !important; }
+#header-title .mj-lieux{ display:block; margin-top:2px; font:13px/1.4 var(--mj-sans) !important; color:#dbe3f5 !important; }
+#header #header-links{ position:static !important; margin:0 !important; font:600 12px/1 var(--mj-sans) !important; letter-spacing:.8px !important; text-transform:uppercase; white-space:nowrap; }
+#header #header-links, #header #header-links *{ color:#fff !important; font:600 12px/1 var(--mj-sans) !important; }
+#header #header-links a{ display:inline-block; padding:6px 0; margin-left:18px; border-bottom:1px solid transparent; text-decoration:none !important; }
+#header #header-links a:first-child{ margin-left:0; }
+#header #header-links a:hover{ border-bottom-color:var(--mj-gold); }
+
+/* Bandeau photo : le diaporama calcule la taille des images au chargement de la page,
+   d'après la largeur et la hauteur fixées ici. Les photos doivent faire au moins 1200 pixels
+   de large pour couvrir toute la largeur (voir MODE-EMPLOI.txt). */
+#imageBandeauContainer{ width:auto !important; height:260px !important; margin:0 !important; padding:0 !important; border:0 !important; background:var(--mj-navy); }
+.caption{ display:none; }
+
+/* 3. Menu */
+#nav1{ width:auto !important; height:auto !important; margin:0 !important; background:#fff !important; border-bottom:1px solid var(--mj-line); }
+#nav1 ul#bigMenu{ display:flex !important; flex-wrap:wrap; justify-content:center; height:auto !important; margin:0 auto !important; padding:0 !important; }
+#nav1 ul li, #nav1 ul li:first-child{ float:none !important; width:auto !important; border:0 !important; background:none !important; }
+#nav1 ul li a, #nav1 ul li a.CREANCIER{ float:none !important; width:auto !important; display:block; padding:0 18px; background:none !important; color:var(--mj-navy) !important; font:600 12.5px/52px var(--mj-sans) !important; letter-spacing:.7px; text-decoration:none !important; border-bottom:2px solid transparent; }
+#nav1 .CREANCIER{ line-height:52px !important; }
+#nav1 ul li a:hover{ border-bottom-color:var(--mj-gold); }
+#nav1 ul li.current, #nav1 ul li.current a{ background:none !important; color:var(--mj-navy) !important; }
+#nav1 ul li.current a{ border-bottom-color:var(--mj-navy); }
+
+/* 4. Colonnes */
+#main{ float:left; width:calc(100% - 290px) !important; min-height:0 !important; padding:26px 0 0 !important; box-sizing:border-box; }
+#sidebar{ float:right; width:250px !important; margin:26px 0 0 !important; font:13px/1.55 var(--mj-sans) !important; color:var(--mj-mid) !important; }
+#sidebar *{ margin-top:0; }
+#main:only-child{ width:100% !important; }
+
+/* 5. Contenu saisi dans l'administration : couleurs et polices ramenées à la charte,
+   tailles et gras conservés. */
+#main, #main p, #main li, #main td, #main span{ color:var(--mj-ink); }
+#main [style*="color"]{ color:inherit !important; }
+#main [style*="font-family"]{ font-family:inherit !important; }
+#main [style*="background"]{ background:none !important; }
+#main a, #main a *{ color:var(--mj-navy-l) !important; }
+#main p{ padding-left:0 !important; text-align:left !important; }
+#main p, #main li{ line-height:1.6; }
+#main img{ max-width:100%; height:auto; }
+#main h1, #plan h1{ background:none !important; border:0 !important; border-bottom:1px solid var(--mj-gold) !important; color:var(--mj-navy) !important; font:400 26px/1.25 var(--mj-serif) !important; text-transform:none !important; letter-spacing:0 !important; padding:0 0 10px !important; margin:0 0 20px !important; }
+#main h2{ color:var(--mj-navy) !important; border-bottom:1px solid var(--mj-line) !important; font:400 21px/1.3 var(--mj-serif) !important; padding:4px 0 6px; margin-top:22px !important; }
+#main h3{ color:var(--mj-navy) !important; font:600 16px/1.4 var(--mj-sans) !important; }
+#main h1 a, #main h1 img{ vertical-align:middle; }
+#main, #main *{ overflow-wrap:break-word; }
+
+/* 6. Colonne de droite */
+#sidebar [class^="menuSideTitle"]{ margin:22px 0 0 !important; padding:0 !important; background:none !important; border:0 !important; }
+#sidebar h1{ background:var(--mj-navy) !important; color:#fff !important; font:600 12px/1.2 var(--mj-sans) !important; letter-spacing:.9px; text-transform:uppercase; padding:11px 14px !important; margin:0 !important; border:0 !important; }
+#sidebar h1 *{ color:#fff !important; }
+#sidebar ul.sidemenu{ margin:0 !important; padding:0 !important; border:0 !important; }
+#sidebar ul.sidemenu li{ margin:0 !important; border-bottom:1px solid var(--mj-line) !important; }
+#sidebar ul.sidemenu li a{ display:block; padding:9px 14px; background:none !important; color:var(--mj-navy-l) !important; text-decoration:none !important; }
+#sidebar ul.sidemenu li a:hover{ background:var(--mj-soft) !important; color:var(--mj-navy) !important; }
+#sidebar p{ text-align:left !important; }
+#sidebar a{ color:var(--mj-navy-l) !important; }
+#loginform{ margin:0 !important; }
+#loginform form, #sidebar form{ margin:0 !important; padding:14px !important; background:var(--mj-soft) !important; border:1px solid var(--mj-line) !important; }
+#loginform .deploiement{ margin:0 0 10px !important; font-size:12px; color:var(--mj-mid) !important; text-align:left !important; }
+#loginform label{ margin:8px 0 3px !important; color:var(--mj-ink); font-weight:600; }
+#loginform input[type="text"], #loginform input[type="password"]{ width:100% !important; box-sizing:border-box; }
+#loginform .button, #loginform input[type="submit"]{ width:100%; box-sizing:border-box; margin-top:8px !important; }
+
+/* 7. Formulaires et boutons */
+#main form{ margin:0 0 22px !important; padding:16px !important; background:var(--mj-soft) !important; border:1px solid var(--mj-line) !important; }
+input, select, textarea{ border:1px solid #bcc4d1 !important; border-radius:0 !important; background:#fff !important; padding:8px 10px !important; font:14px var(--mj-sans) !important; color:var(--mj-ink) !important; max-width:100%; box-sizing:border-box; }
+#main select, #main input[type="text"]:not([tabindex="-1"]){ width:100%; }
+#main textarea{ width:100% !important; }
+label{ color:var(--mj-ink); }
+/* Champs de contrôle anti-robot du formulaire de contact : laissés invisibles comme à l'origine. */
+#mon_email_pdm, #mon_nom_pdm, .label_pdm{ opacity:0 !important; position:absolute !important; width:0 !important; height:0 !important; padding:0 !important; border:0 !important; }
+/* Formulaires saisis ligne par ligne (contact, déclaration) */
+#main div.t-beaneditor{ background:none !important; }
+#main div.t-beaneditor-row{ padding:6px 0 !important; }
+#main div.t-beaneditor label{ display:block; width:auto !important; margin:0 0 4px !important; text-align:left !important; font-weight:600; }
+#main div.t-beaneditor .warning{ display:block; margin-top:6px; font-size:13px; color:var(--mj-mid); }
+#main h2:has(> span:only-child:empty){ display:none; }
+.button, a.button, input.button, button.button, .button.gray, input[type="submit"]{ background:var(--mj-navy) !important; background-image:none !important; color:#fff !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; text-shadow:none !important; font:700 12px/1 var(--mj-sans) !important; letter-spacing:.8px; text-transform:uppercase; padding:13px 20px !important; height:auto !important; width:auto; cursor:pointer; -webkit-text-fill-color:#fff; text-decoration:none !important; }
+.button:hover, a.button:hover, input[type="submit"]:hover{ background:var(--mj-navy-l) !important; }
+a:focus-visible, input:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible{ outline:2px solid var(--mj-navy-l) !important; outline-offset:2px; }
+.t-error-icon{ vertical-align:middle; }
+table.form{ width:100%; border-collapse:separate; border-spacing:0 6px; }
+table.form td{ padding:0 10px 0 0; vertical-align:middle; }
+table.form td.filtreActifLabel{ width:1%; white-space:nowrap; }
+table.form label{ margin:0 !important; font-weight:600; }
+
+/* 8. Tableaux */
+div.t-data-grid{ width:100%; }
+TABLE.t-data-grid{ width:100% !important; border-collapse:collapse; font-size:14px; margin-top:6px; }
+#main TABLE.t-data-grid THEAD TR{ background:var(--mj-navy) !important; }
+#main TABLE.t-data-grid THEAD TH{ padding:10px 8px; text-align:left; font-weight:600; color:#fff !important; background:none !important; border:0 !important; }
+#main TABLE.t-data-grid THEAD TH a, #main TABLE.t-data-grid THEAD TH *{ color:#fff !important; text-decoration:none !important; }
+#main TABLE.t-data-grid THEAD TH img.t-sort-icon{ vertical-align:middle; margin-left:4px; }
+TABLE.t-data-grid TBODY TD{ padding:9px 8px; vertical-align:top; border:0 !important; border-bottom:1px solid var(--mj-line) !important; }
+#main TABLE.t-data-grid TBODY TD a, #main TABLE.t-data-grid TBODY TD a *{ color:var(--mj-navy-l) !important; }
+TABLE.t-data-grid TBODY TD .imageTango{ vertical-align:middle; margin-right:5px; }
+.listActifPair, .pair, TABLE.t-data-grid TBODY TR.pair{ background:#fff !important; }
+.listActifImpair, .impair, TABLE.t-data-grid TBODY TR.impair{ background:var(--mj-soft) !important; }
+div.t-data-grid-pager{ margin:14px 0; text-align:center; }
+DIV.t-data-grid-pager a, DIV.t-data-grid-pager SPAN{ display:inline-block; min-width:26px; padding:5px 8px; margin:0 1px; color:var(--mj-navy-l) !important; text-decoration:none !important; box-sizing:border-box; }
+DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:#fff !important; }
+#alphabet{ margin:14px 0 !important; text-align:center; font:600 15px var(--mj-sans) !important; }
+#alphabet a{ display:inline-block; padding:4px 7px; color:#6b7380 !important; text-decoration:none !important; }
+#alphabet a.letter{ color:var(--mj-navy-l) !important; }
+#alphabet a.selectletter{ background:var(--mj-navy) !important; color:#fff !important; }
+.webinfo a, .webinfo a:visited, #plan a, #plan a:visited{ color:var(--mj-navy-l) !important; }
+
+/* 8 bis. Liste des actifs à vendre, sur grand écran : une annonce = une fiche, deux fiches par ligne.
+   Ne concerne que la page des actifs (#actif) ; les autres listes gardent le tableau.
+   Sur téléphone, les lignes sont déjà présentées en fiches (section 10). */
+@media (min-width:861px){
+  #main #actif TABLE.t-data-grid, #main #actif TABLE.t-data-grid thead, #main #actif TABLE.t-data-grid tbody{ display:block; }
+  #main #actif TABLE.t-data-grid{ border:0 !important; border-collapse:separate; }
+  /* barre « Trier par » : les liens de tri restent ceux de Gemweb */
+  #main #actif TABLE.t-data-grid THEAD TR{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 0; background:none !important; margin:0 0 14px; padding:0 0 10px; border-bottom:1px solid var(--mj-line); }
+  #main #actif TABLE.t-data-grid THEAD TR::before{ content:"Trier par :"; margin-right:10px; font:600 12px/1 var(--mj-sans); letter-spacing:.6px; text-transform:uppercase; color:var(--mj-mid); }
+  #main #actif TABLE.t-data-grid THEAD TH{ display:block; flex:none; width:auto !important; padding:0 !important; font:13px/1.2 var(--mj-sans) !important; white-space:nowrap; }
+  #main #actif TABLE.t-data-grid THEAD TH + TH::before{ content:"\00b7"; margin:0 9px; color:var(--mj-mid); }
+  #main #actif TABLE.t-data-grid THEAD TH, #main #actif TABLE.t-data-grid THEAD TH *{ color:var(--mj-navy-l) !important; }
+  #main #actif TABLE.t-data-grid THEAD TH a:hover{ text-decoration:underline !important; }
+  #main #actif TABLE.t-data-grid THEAD TH img.t-sort-icon{ width:12px; height:12px; margin-left:3px; opacity:.6; }
+  /* grille de fiches */
+  #main #actif TABLE.t-data-grid TBODY{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px; }
+  #main #actif TABLE.t-data-grid TBODY TR, #main #actif TABLE.t-data-grid TBODY TR.pair, #main #actif TABLE.t-data-grid TBODY TR.impair{
+    display:grid; grid-template-columns:minmax(0,1fr) max-content; grid-template-areas:"lib lib" "type est" "cp est"; gap:6px 14px; align-content:start;
+    padding:18px 20px; background:#fff !important; border:0 !important; outline:1px solid var(--mj-line); outline-offset:-1px; }
+  #main #actif TABLE.t-data-grid TBODY TR:hover{ outline-color:var(--mj-navy); }
+  #main #actif TABLE.t-data-grid TBODY TD{ display:block; width:auto !important; padding:0 !important; border:0 !important; }
+  #main #actif TABLE.t-data-grid TBODY TD.libelle{ grid-area:lib; font:400 17px/1.35 var(--mj-serif); }
+  #main #actif TABLE.t-data-grid TBODY TD.libelle a, #main #actif TABLE.t-data-grid TBODY TD.libelle a *{ color:var(--mj-navy) !important; text-decoration:none !important; }
+  #main #actif TABLE.t-data-grid TBODY TD.libelle a:hover{ text-decoration:underline !important; }
+  #main #actif TABLE.t-data-grid TBODY TD.libelle img{ display:none; }
+  #main #actif TABLE.t-data-grid TBODY TD.regActifSousTypeLib{ grid-area:type; font:600 11px/1.3 var(--mj-sans); letter-spacing:.7px; text-transform:uppercase; color:var(--mj-mid); }
+  #main #actif TABLE.t-data-grid TBODY TD.regActifSousTypeLib abbr{ text-decoration:none; border:0; cursor:default; }
+  #main #actif TABLE.t-data-grid TBODY TD.bienCodePostal{ grid-area:cp; font-size:14px; line-height:1.4; color:var(--mj-ink); }
+  #main #actif TABLE.t-data-grid TBODY TD.monEstimation{ grid-area:est; align-self:end; text-align:right; font:600 17px/1.25 var(--mj-serif); color:var(--mj-navy); white-space:nowrap; overflow-wrap:normal; word-wrap:normal; }
+  #main #actif TABLE.t-data-grid TBODY TD.monEstimation::before{ content:"Estimation"; display:block; margin-bottom:2px; font:600 11px/1.3 var(--mj-sans); letter-spacing:.7px; text-transform:uppercase; color:var(--mj-mid); }
+  #main #actif TABLE.t-data-grid TBODY TD.monEstimation span{ text-align:right !important; overflow-wrap:normal; }
+  /* colonne de droite plus discrète : les annonces passent avant (nécessite :has(), sinon colonne habituelle) */
+  #content-wrap:has(#actif) #main{ width:calc(100% - 250px) !important; }
+  #content-wrap:has(#actif) #sidebar{ width:210px !important; font-size:12px !important; }
+  #content-wrap:has(#actif) #sidebar h1{ background:none !important; color:var(--mj-mid) !important; padding:8px 0 !important; border-bottom:1px solid var(--mj-line) !important; font-size:11px !important; }
+  #content-wrap:has(#actif) #sidebar h1 *{ color:var(--mj-mid) !important; }
+  #content-wrap:has(#actif) #sidebar ul.sidemenu li a{ padding:7px 0; }
+  #content-wrap:has(#actif) #loginform form{ padding:10px !important; background:none !important; }
+}
+
+/* 9. Pied de page */
+#footer-wrap{ width:auto !important; clear:both; margin:36px 0 0 !important; padding:22px 32px !important; background:var(--mj-navy-d) !important; box-sizing:border-box; text-align:center !important; }
+#footer-bottom{ width:auto !important; margin:0 !important; border:0 !important; }
+#footer-wrap, #footer-wrap *{ color:#d3daea !important; font-style:normal !important; text-align:center !important; }
+#footer-wrap a{ color:#fff !important; text-decoration:underline !important; font-weight:600; }
+#footer-wrap p{ margin:6px 0 0 !important; }
+
+/* 10. Téléphone et petites fenêtres */
+@media (max-width:860px){
+  #content-wrap{ padding:0 16px 8px !important; }
+  #header-content{ padding:20px 16px !important; }
+  #header-title .mj-nom{ font-size:24px !important; }
+  #imageBandeauContainer{ height:150px !important; }
+  #nav1 ul li a, #nav1 ul li a.CREANCIER{ padding:0 11px; font-size:12px !important; line-height:44px !important; }
+  #nav1 .CREANCIER{ line-height:44px !important; }
+  #content-wrap{ display:flex; flex-direction:column; }
+  #content-wrap::after{ display:none; }
+  #main{ order:1; }
+  #sidebar{ order:2; }
+  #main, #sidebar{ float:none !important; width:auto !important; }
+  #main{ padding-top:20px !important; }
+  #sidebar{ margin-top:8px !important; }
+  #main h1, #plan h1{ font-size:22px !important; }
+  table.form, table.form tbody, table.form tr, table.form td{ display:block; width:auto !important; }
+  table.form td, table.form label{ text-align:left !important; }
+  table.form td.filtreActifLabel{ padding-top:6px; }
+  /* tableaux : une fiche par ligne, les liens de tri restent au-dessus */
+  #main TABLE.t-data-grid, #main TABLE.t-data-grid tbody, #main TABLE.t-data-grid thead{ display:block; }
+  #main TABLE.t-data-grid THEAD TR{ display:flex; flex-wrap:wrap; }
+  #main TABLE.t-data-grid THEAD TH{ display:block; padding:9px 12px; font-size:13px; }
+  #main TABLE.t-data-grid TBODY TR{ display:block; padding:10px 4px; border-bottom:1px solid var(--mj-line); }
+  #main TABLE.t-data-grid TBODY TD{ display:block; width:auto !important; padding:2px 8px; border:0 !important; }
+  #main TABLE.t-data-grid TBODY TD:first-child{ font-weight:600; padding-bottom:4px; }
+  #footer-wrap{ padding:20px 16px !important; }
+}
+
+/* 11. Retours de l'étude du 3 décembre 2026 (Giuliano), ajoutés à la suite de la charte.
+   Rien d'autre ne change : pour revenir en arrière, effacer ce seul bloc <style>. */
+
+/* 11.1 Pages sans colonne de droite (fiche d'une reprise, d'un actif…) : le contenu prend toute
+   la largeur au lieu de laisser une marge vide à droite. */
+@media (min-width:861px){
+  #content-wrap:has(#sidebar-content:empty):has(#sidebar-bottom:empty) #main{ width:100% !important; }
+  #content-wrap:has(#sidebar-content:empty):has(#sidebar-bottom:empty) #sidebar{ display:none !important; }
+}
+
+/* 11.2 Photo du bandeau : elle couvre toute la largeur, sans bande bleue à droite. */
+#imageBandeauContainer img{ width:100% !important; height:100% !important; object-fit:cover; object-position:center; }
+
+/* 11.3 « Remplir son engagement de confidentialité » : un encadré qui dit à quoi sert le bouton,
+   puis un gros bouton. La phrase reprend le formulaire de Gemweb (documents confidentiels, validation par l'étude). */
+#main .webinfoContent > p:has(> a.btn){
+  display:flex; flex-direction:column; align-items:flex-start; gap:10px;
+  margin:6px 0 28px; padding:24px 28px !important;
+  background:#f3f5f9; border:1px solid var(--mj-line); border-left:5px solid var(--mj-gold); }
+#main .webinfoContent > p:has(> a.btn)::before{
+  content:"Cette reprise vous intéresse ?";
+  font:600 22px/1.25 var(--mj-serif); color:var(--mj-navy); }
+#main .webinfoContent > p:has(> a.btn)::after{
+  content:"Pour consulter les documents confidentiels du dossier, remplissez en ligne l'engagement de confidentialité. Après validation par l'étude, vous recevrez vos codes d'accès.";
+  order:1; max-width:640px; font:16px/1.5 var(--mj-sans); color:var(--mj-ink); }
+#main .webinfoContent a.btn, #main .webinfoContent a.btn:visited{
+  order:2; display:inline-block; margin:8px 0 0; padding:20px 40px;
+  background:var(--mj-navy) !important; color:#fff !important;
+  font:700 20px/1.3 var(--mj-sans) !important; letter-spacing:.2px; text-decoration:none !important;
+  border:0; border-bottom:4px solid var(--mj-gold); box-shadow:0 2px 8px rgba(0,22,86,.18); }
+#main .webinfoContent a.btn::after{ content:"\2192"; margin-left:14px; }
+#main .webinfoContent a.btn:hover, #main .webinfoContent a.btn:focus{ background:var(--mj-navy-l) !important; }
+
+/* 11.4 Annonce précédente / suivante : chaque titre tient sur une ligne, sans couper la page. */
+#previous_next_actif{ display:flex; justify-content:space-between; gap:24px; margin:14px 0 18px; }
+#previous_next_actif::after{ display:none; }
+#previous_actif, #next_actif{ flex:1 1 0; min-width:0; float:none !important; width:auto !important; }
+#next_actif{ text-align:right; }
+#previous_actif a, #next_actif a{ display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-size:14px; }
+#previous_actif img, #next_actif img{ vertical-align:middle; }
+
+/* 11.5 Liste des reprises : mêmes fiches que la liste des actifs, deux par ligne sur grand écran,
+   une par ligne sur téléphone. Les liens de tri restent ceux de Gemweb. */
+#main #reprise TABLE#actifReprise, #main #reprise TABLE#actifReprise thead, #main #reprise TABLE#actifReprise tbody{ display:block; }
+#main #reprise TABLE#actifReprise{ border:0 !important; border-collapse:separate; }
+#main #reprise TABLE#actifReprise THEAD TR{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 0; background:none !important; margin:0 0 14px; padding:0 0 10px; border-bottom:1px solid var(--mj-line); }
+#main #reprise TABLE#actifReprise THEAD TR::before{ content:"Trier par :"; margin-right:10px; font:600 12px/1 var(--mj-sans); letter-spacing:.6px; text-transform:uppercase; color:var(--mj-mid); }
+#main #reprise TABLE#actifReprise THEAD TH{ display:block; flex:none; width:auto !important; padding:0 !important; background:none !important; font:13px/1.6 var(--mj-sans) !important; white-space:nowrap; }
+#main #reprise TABLE#actifReprise THEAD TH.repriseCA{ display:none; }
+#main #reprise TABLE#actifReprise THEAD TH + TH::before{ content:"\00b7"; margin:0 9px; color:var(--mj-mid); }
+#main #reprise TABLE#actifReprise THEAD TH, #main #reprise TABLE#actifReprise THEAD TH *{ color:var(--mj-navy-l) !important; }
+#main #reprise TABLE#actifReprise THEAD TH a:hover{ text-decoration:underline !important; }
+#main #reprise TABLE#actifReprise THEAD TH img.t-sort-icon{ width:12px; height:12px; margin-left:3px; opacity:.6; }
+#main #reprise TABLE#actifReprise TBODY{ display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+#main #reprise TABLE#actifReprise TBODY TR, #main #reprise TABLE#actifReprise TBODY TR.pair, #main #reprise TABLE#actifReprise TBODY TR.impair{
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr));
+  grid-template-areas:"lib lib" "desc desc" "ca taille" "dpt date";
+  gap:12px 16px; align-content:start; padding:18px 20px;
+  background:#fff !important; border:0 !important; outline:1px solid var(--mj-line); outline-offset:-1px; }
+#main #reprise TABLE#actifReprise TBODY TR:hover{ outline-color:var(--mj-navy); }
+#main #reprise TABLE#actifReprise TBODY TD{ display:block; width:auto !important; padding:0 !important; border:0 !important; font-weight:400; }
+#main #reprise TABLE#actifReprise TBODY TD.libelle{ grid-area:lib; font:400 17px/1.35 var(--mj-serif); }
+#main #reprise TABLE#actifReprise TBODY TD.libelle a, #main #reprise TABLE#actifReprise TBODY TD.libelle a *{ color:var(--mj-navy) !important; text-decoration:none !important; font-weight:400; }
+#main #reprise TABLE#actifReprise TBODY TD.libelle a:hover{ text-decoration:underline !important; }
+#main #reprise TABLE#actifReprise TBODY TD.libelle img{ display:none; }
+#main #reprise TABLE#actifReprise TBODY TD.bienDescription{ grid-area:desc; margin-bottom:4px; font-size:14px; line-height:1.5; color:var(--mj-mid);
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+#main #reprise TABLE#actifReprise TBODY TD.repriseCA{ grid-area:ca; }
+#main #reprise TABLE#actifReprise TBODY TD.repriseTaille{ grid-area:taille; }
+#main #reprise TABLE#actifReprise TBODY TD.dpt{ grid-area:dpt; }
+/* données de la fiche : petit intitulé au-dessus de chaque valeur (une valeur absente laisse l'intitulé seul) */
+#main #reprise TABLE#actifReprise TBODY TD.repriseCA, #main #reprise TABLE#actifReprise TBODY TD.repriseTaille, #main #reprise TABLE#actifReprise TBODY TD.dpt, #main #reprise TABLE#actifReprise TBODY TD.dateLimiteOffre{ font-size:14px; line-height:1.4; color:var(--mj-ink); }
+#main #reprise TABLE#actifReprise TBODY TD.repriseCA, #main #reprise TABLE#actifReprise TBODY TD.repriseTaille{ padding-top:12px !important; border-top:1px solid var(--mj-line) !important; }
+#main #reprise TABLE#actifReprise TBODY TD.repriseCA::before, #main #reprise TABLE#actifReprise TBODY TD.repriseTaille::before, #main #reprise TABLE#actifReprise TBODY TD.dpt::before, #main #reprise TABLE#actifReprise TBODY TD.dateLimiteOffre::before{
+  display:block; margin-bottom:2px; font:600 11px/1.3 var(--mj-sans); letter-spacing:.7px; text-transform:uppercase; color:var(--mj-mid); }
+#main #reprise TABLE#actifReprise TBODY TD.repriseCA::before{ content:"Dernier CA (M€)"; }
+#main #reprise TABLE#actifReprise TBODY TD.repriseTaille::before{ content:"Effectif"; }
+#main #reprise TABLE#actifReprise TBODY TD.dpt::before{ content:"Département"; }
+#main #reprise TABLE#actifReprise TBODY TD.dateLimiteOffre{ grid-area:date; text-align:left !important; }
+#main #reprise TABLE#actifReprise TBODY TD.dateLimiteOffre::before{ content:"Limite de l'offre"; }
+#main #reprise TABLE#actifReprise TBODY TD.dateLimiteOffre strong{ font:600 15px/1.3 var(--mj-serif); color:var(--mj-navy); }
+@media (min-width:861px){
+  #main #reprise TABLE#actifReprise TBODY{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  /* colonne de droite plus discrète, comme sur la page des actifs */
+  #content-wrap:has(#actifReprise) #main{ width:calc(100% - 250px) !important; }
+  #content-wrap:has(#actifReprise) #sidebar{ width:210px !important; font-size:12px !important; }
+  #content-wrap:has(#actifReprise) #sidebar h1{ background:none !important; color:var(--mj-mid) !important; padding:8px 0 !important; border-bottom:1px solid var(--mj-line) !important; font-size:11px !important; }
+  #content-wrap:has(#actifReprise) #sidebar h1 *{ color:var(--mj-mid) !important; }
+  #content-wrap:has(#actifReprise) #loginform form{ padding:10px !important; background:none !important; }
+}
+
+/* 11.6 Fiche d'une reprise ou d'un actif, sur téléphone : l'intitulé passe au-dessus de sa valeur
+   au lieu d'être coupé sur trois lignes dans une colonne étroite. */
+@media (max-width:860px){
+  #main #tablePojo, #main #tablePojo tbody, #main #tablePojo tr, #main #tablePojo td{ display:block; width:auto !important; }
+  #main #tablePojo td.tdLabel{ padding:9px 8px 0 !important; }
+  #main #tablePojo td.tdLabel p{ margin:0 !important; }
+  #main #tablePojo td.tdValue{ padding:2px 8px 9px !important; }
+  #main .webinfoContent > p:has(> a.btn){ padding:20px 18px !important; }
+  #main .webinfoContent > p:has(> a.btn)::before{ font-size:20px; }
+  #main .webinfoContent a.btn{ display:block; align-self:stretch; text-align:center; padding:18px 20px; font-size:18px !important; }
+  #previous_next_actif{ flex-direction:column; gap:8px; }
+  #next_actif{ text-align:left; }
+  #main #reprise TABLE#actifReprise TBODY TD.dateLimiteOffre strong{ font-size:14px; }
+}
