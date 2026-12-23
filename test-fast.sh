@@ -29,6 +29,7 @@ mkdir -p crops
 node test-decodeur.cjs
 node site.cjs "$BASE" "$CANON"
 node chevauche.cjs "$BASE/"
+node gemweb-passif.cjs "$BASE"
 node axe-typo.cjs "$BASE" "${PAGES[@]}"
 node contraste.cjs "$BASE" "${PAGES[@]}" > crops/contraste.json
 echo "OK : site (404, en-têtes, canoniques), contraste, axe, tailles, console, « à fournir », chevauchement ($BASE)"

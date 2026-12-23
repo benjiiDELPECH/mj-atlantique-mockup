@@ -535,3 +535,21 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
   #sidebar ul.sidemenu li a{ padding-top:12px; padding-bottom:12px; }
   #footer-wrap p{ line-height:2.1; }
 }
+
+/* 13. Vérification du passif par le dirigeant (demande de l'étude, décembre 2026) : la liste des
+   créances est large, la page s'élargit pour elle seule. La colonne de droite reste à sa place dès
+   que l'écran le permet, sinon elle passe dessous. Un tableau encore trop large défile dans son
+   cadre au lieu de recouvrir la colonne. Sur téléphone, les fiches de la section 10 ne changent pas. */
+#wrap:has(.webinfo-dirigeant-verif-passif){ max-width:1600px; }
+#main .webinfo-dirigeant-verif-passif div.t-data-grid{ overflow-x:auto; }
+#main .webinfo-dirigeant-verif-passif a.apj{ overflow-wrap:anywhere; }
+@media (min-width:861px){
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid{ min-width:860px; }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid TBODY TD{ padding:9px 8px !important; }
+}
+@media (min-width:861px) and (max-width:1213px){
+  #content-wrap:has(.webinfo-dirigeant-verif-passif){ display:flex; flex-direction:column; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif)::after{ display:none; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #main{ order:1; float:none !important; width:100% !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar{ order:2; float:none !important; width:auto !important; }
+}
