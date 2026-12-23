@@ -30,6 +30,7 @@ node test-decodeur.cjs
 node site.cjs "$BASE" "$CANON"
 node chevauche.cjs "$BASE/"
 node gemweb-passif.cjs "$BASE"
+node gemweb-paysage.cjs "$BASE"
 node gemweb-lignes.cjs "$BASE"
 node vitrine-lignes.cjs "$BASE"
 node axe-typo.cjs "$BASE" "${PAGES[@]}"

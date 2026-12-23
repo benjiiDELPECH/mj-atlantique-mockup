@@ -18,7 +18,7 @@
 /* 1. Page */
 html{ -webkit-text-size-adjust:100%; }
 body{ background:var(--mj-soft) !important; margin:0 !important; font:15px/1.6 var(--mj-sans) !important; color:var(--mj-ink) !important; text-align:left !important; }
-#wrap{ width:auto !important; max-width:1120px; margin:0 auto !important; background:#fff !important; box-shadow:0 1px 4px rgba(0,22,86,.10); }
+#wrap{ width:auto !important; max-width:1600px; margin:0 auto !important; background:#fff !important; box-shadow:0 1px 4px rgba(0,22,86,.10); }
 #top-bg{ display:none !important; }
 #content-wrap{ width:auto !important; margin:0 !important; padding:0 32px 8px !important; overflow:hidden; }
 
@@ -223,7 +223,10 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
   #content-wrap:has(#sidebar-content:empty):has(#sidebar-bottom:empty) #sidebar{ display:none !important; }
 }
 
-/* 11.2 Photo du bandeau : elle couvre toute la largeur, sans bande bleue à droite. */
+/* 11.2 Photo du bandeau : elle couvre toute la largeur, sans bande bleue à droite. Le diaporama de Gemweb
+   s'arrête sur une erreur quand il commence par une photo trop basse, et vide le bandeau : la photo des
+   tours de La Rochelle, déjà l'une des siennes, prend alors la place. */
+#imageBandeauContainer:not(:has(img)){ background:var(--mj-navy) url("../v/img/tour.jpg") center/cover no-repeat; }
 #imageBandeauContainer img{ width:100% !important; height:100% !important; object-fit:cover; object-position:center; }
 
 /* 11.3 « Remplir son engagement de confidentialité » : un encadré qui dit à quoi sert le bouton,
@@ -537,9 +540,9 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
 }
 
 /* 13. Vérification du passif par le dirigeant, en paysage (demande de l'étude, décembre 2026).
-   Page de travail : le tableau prend toute la largeur, la colonne de droite passe dessous, la photo
-   disparaît. Un tableau encore trop large défile dans son cadre, il ne recouvre jamais rien. */
-#wrap:has(.webinfo-dirigeant-verif-passif){ max-width:1600px; }
+   Page de travail : le tableau prend toute la largeur, la connexion et le menu passent au-dessus en
+   barre basse, la photo disparaît. Un tableau encore trop large défile dans son cadre, il ne recouvre
+   jamais rien. */
 #wrap:has(.webinfo-dirigeant-verif-passif) #imageBandeauContainer{ display:none !important; }
 
 /* une ligne = une créance : même police partout, libellés discrets, valeurs lisibles */
@@ -565,7 +568,19 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
   #content-wrap:has(.webinfo-dirigeant-verif-passif){ display:flex; flex-direction:column; }
   #content-wrap:has(.webinfo-dirigeant-verif-passif)::after{ display:none; }
   #content-wrap:has(.webinfo-dirigeant-verif-passif) #main{ order:1; float:none !important; width:100% !important; }
-  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar{ order:2; float:none !important; width:360px !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar{ order:0; float:none !important; width:100% !important; margin:16px 0 0 !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #loginform form{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:8px 14px !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #loginform .deploiement{ margin:0 auto 0 0 !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #loginform .field{ display:flex; align-items:center; gap:8px; margin:0 !important; padding:0 !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #loginform label{ width:auto !important; margin:0 !important; white-space:nowrap; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #loginform input:is([type="text"], [type="password"]){ width:130px !important; margin:0 !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #loginform input[type="submit"]{ width:auto; margin:0 !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar .sideBlock{ display:flex; flex-wrap:wrap; align-items:center; gap:0 20px; padding:4px 14px; border-bottom:1px solid var(--mj-line); }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar [class^="menuSideTitle"]{ margin:0 !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar h1, #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar h1 *{ background:none !important; color:var(--mj-mid) !important; padding:0 !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar ul.sidemenu{ display:flex; flex-wrap:wrap; gap:0 20px; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar ul.sidemenu li{ border:0 !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar ul.sidemenu li a{ padding:7px 0; }
   #main .webinfo-dirigeant-verif-passif div.t-data-grid{ overflow-x:auto; }
   #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid{ width:100% !important; min-width:940px; }
   #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TH{ padding:12px 10px; background:var(--mj-navy) !important; }
@@ -604,9 +619,35 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
 #main p:not(table *), #main .webinfoContent li:not(table *), #plan p{ max-width:30em; }
 #main .webinfo p:not(table *), #main .webinfoContent li:not(table *), #plan p{ font-size:16px; text-wrap:pretty; }
 /* page Étude : adresses mail alignées par des espaces, et ligne d'étoiles en séparateur ; ne pas les couper */
-#main .webinfo-etude p:has(> span[style*="font-size: medium"]:first-child){ max-width:37em; }
+#main .webinfo-etude p:not([style]):has(> span[style*="font-size: medium"]:first-child){ max-width:37em; }
 #main .webinfo-etude p.MsoHeader:not(:has(*)){ white-space:nowrap; overflow:hidden; }
 #main .webinfoContent :is([style*="font-size: 12px"], [style*="font-size:12px"], [style*="font-size: 13px"], [style*="font-size:13px"], [style*="font-size: 14px"], [style*="font-size:14px"], [style*="size: small"], [style*="x-small"]):not(table *){ font-size:16px !important; }
 #main .infocontent, #main div.t-beaneditor .warning{ max-width:30em; }
 #main .displayinfo:not(.warn){ width:fit-content !important; max-width:100%; box-sizing:border-box; }
 #main .displayinfo:not(.warn) .infocontent{ font-size:15px !important; }
+
+/* 15. Toutes les pages en paysage (demande de l'étude, décembre 2026) : la page prend l'écran, 1600 px
+   au plus. Une ligne de texte étirée sur cette largeur ne se lit plus : le texte passe sur deux colonnes
+   de 50 à 75 caractères, chaque partie sous son titre. La connexion reste en haut à droite. */
+@media (min-width:1280px){
+  #main .webinfo .webinfoContent:has(> p):not(:has(table, form, input)){ columns:2; column-gap:48px; }
+  #main .webinfo .webinfoContent:has(> p):not(:has(table, form, input)) h2{ column-span:all; }
+  #main .webinfo .webinfoContent:has(> p):not(:has(table, form, input)) h3{ break-after:avoid; }
+  #main .webinfo .webinfoContent:has(> p):not(:has(table, form, input)) :is(p, ul, ol, li, h3, img){ break-inside:avoid; }
+}
+/* Page Étude, coordonnées : La Rochelle à gauche, Perpignan à droite, dès que les adresses mail tiennent
+   sur une ligne. Le service est à gauche, l'adresse au bord droit : les espaces de remplissage se partagent
+   la place restante. */
+@media (max-width:1439px){ #main #info1594 .webinfoContent{ columns:auto; } }
+@media (min-width:1440px){
+  #main #info1594 .webinfoContent > p:has(> u > strong > span[style*="large"]){ break-before:column; }
+  #main #info1594 p:not([style]):has(> span[style*="font-size: medium"]:first-child){ word-spacing:-.12em; text-align:justify; text-align-last:justify; }
+}
+/* Très grand écran : colonne de droite un peu plus large, elle descend moins bas que le texte. */
+@media (min-width:1600px){
+  #content-wrap:not(:has(#actif, #actifReprise, .webinfo-dirigeant-verif-passif, #sidebar-content:empty)) #main{ width:calc(100% - 360px) !important; }
+  #content-wrap:not(:has(#actif, #actifReprise, .webinfo-dirigeant-verif-passif, #sidebar-content:empty)) #sidebar{ width:320px !important; }
+}
+@media (min-width:1440px){
+  #main #actif TABLE.t-data-grid TBODY, #main #reprise TABLE#actifReprise TBODY{ grid-template-columns:repeat(3, minmax(0,1fr)) !important; }
+}

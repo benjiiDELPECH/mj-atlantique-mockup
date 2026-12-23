@@ -9,10 +9,10 @@ const T = "Votre déclaration de créance constitue un acte de procédure judici
 const taille = s => `<span style="font-size: ${s};">${T}</span>`;
 const bloc = (nom, html) => html.replace(/^<(\w+)/, `<$1 data-bloc="${nom}"`);
 const page = (base, corps, plan) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="${base}/gemweb/surcouche.css"></head><body><div id="wrap"><div id="content-wrap">
-${plan ? `<div id="plan"><h1>Plan</h1><div class="sideWarnBlock">${corps}</div></div>` : `<div id="sidebar"><div id="sidebar-content"><p>Menu</p></div></div><div id="main"><div class="webinfo"><div class="webinfoContent">${corps}</div></div><div class="webinfo webinfo-etude"><div class="webinfoContent">${ETUDE}</div></div></div>`}
+${plan ? `<div id="plan"><h1>Plan</h1><div class="sideWarnBlock">${corps}</div></div>` : `<div id="sidebar"><div id="sidebar-content"><p>Menu</p></div></div><div id="main"><div class="webinfo"><div class="webinfoContent">${corps}</div></div><div class="webinfo webinfo-etude" id="info1594"><div class="webinfoContent">${ETUDE}</div></div></div>`}
 </div></div></body></html>`;
 // page « Étude » : adresses alignées par des espaces insécables, ligne d'étoiles en séparateur ; ne pas les couper
-const ETUDE = `<p data-ligne="adresse mail"><span style="font-size: medium;">Les plans :</span>${'&nbsp;'.repeat(70)}<span style="font-size: medium;">plan@</span><span style="font-size: medium;">mj-atlantique.fr</span></p><p class="MsoHeader" data-ligne="étoiles">${'*'.repeat(106)}</p>`;
+const ETUDE = `<p data-bloc="paragraphe Étude" style="text-align: center;">${taille('medium')}</p><p data-ligne="adresse mail"><span style="font-size: medium;">Les plans :</span>${'&nbsp;'.repeat(75)}<span style="font-size: medium;">plan@</span><span style="font-size: medium;">mj-atlantique.fr</span></p><p data-ligne="adresse la plus longue"><span style="font-size: medium;">Le passif, les créanciers, les revendications :${'&nbsp;'.repeat(8)}passif@</span><span style="font-size: medium;">mj-atlantique.fr</span></p><p class="MsoHeader" data-ligne="étoiles">${'*'.repeat(106)}</p>`;
 const MAIN = [
   bloc('paragraphe', `<p>${T}</p>`),
   bloc('paragraphe 12 px', `<p class="MsoHeader">${taille('12px')}</p>`),
@@ -27,7 +27,7 @@ const MAIN = [
 (async () => {
   const base = process.argv[2].replace(/\/$/, '');
   const b = await chromium.launch(); let ko = 0;
-  const cas = [390, 1024, 1440].flatMap(w => [[w, MAIN, false], [w, bloc('plan', `<p>${T}</p>`), true]]);
+  const cas = [390, 1024, 1280, 1440, 1600, 1728].flatMap(w => [[w, MAIN, false], [w, bloc('plan', `<p>${T}</p>`), true]]);
   const mesures = await Promise.all(cas.map(async ([w, corps, plan]) => {
     const pg = await b.newPage({ viewport: { width: w, height: 800 } });
     await pg.setContent(page(base, corps, plan), { waitUntil: 'networkidle' });

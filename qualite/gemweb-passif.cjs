@@ -17,6 +17,9 @@ const ligne = i => `<tr class="${i % 2 ? 'pair' : 'impair'}">
   <td class="pj"><ul><li><a class="apj pdf" href="#">declaration_creance_exemple_${i}.pdf</a></li></ul></td>
   <td class="reponse"><div class="t-beaneditor">${reponse(i, "J'accepte la créance")}${reponse(i, 'Je conteste la créance')}${reponse(i, 'Je souhaite réfléchir')}</div></td></tr>`;
 const entetes = ['N°', 'Références', 'Créancier', 'Montant déclaré', 'Observation', 'Pièces jointes', 'Votre réponse'];
+// colonne de droite de Gemweb : la connexion, puis des menus (forme relevée sur la page « Salarié »)
+const COLONNE = `<div id="loginform"><form id="formLogin"><p class="deploiement">Dernière mise à jour : 23/12/2026</p><div class="field"><label>Identifiant :</label><input type="text" size="12"></div><div class="field"><label>Mot de passe :</label><input type="password" size="12"></div><div class="field"><input type="submit" class="button gray medium" value="Se connecter"></div><div class="field"><a href="#">Mot de passe oublié ?</a></div></form></div>
+<div class="sideBlock"><div class="menuSideTitleLink"><h1>Informations</h1></div><ul class="sidemenu"><li><div class="linkInfo"><a href="#">Mes dossiers</a></div></li><li><div class="linkInfo"><a href="#">Vérification du passif</a></div></li></ul></div>`;
 const page = base => `<!doctype html><html lang="fr"><head><meta charset="utf-8">
 <style>/* règles relevées dans styles.css, two_col.css et gemweb.css qui comptent ici */
   #content-wrap::after{ content:""; display:block; clear:both; } #imageBandeauContainer{ height:100px; }
@@ -29,7 +32,7 @@ const page = base => `<!doctype html><html lang="fr"><head><meta charset="utf-8"
   DIV.t-beaneditor label.reponseLabel{ width:95%; display:inline-block; vertical-align:top; margin-left:5px; }
 </style><link rel="stylesheet" href="${base}/gemweb/surcouche.css"></head><body><div id="wrap">
 <div id="header"><div id="header-content"><div id="header-title"><span class="mj-nom">Étude</span></div></div></div><div id="imageBandeauContainer"></div>
-<div id="content-wrap"><div id="sidebar"><div id="sidebar-content"><p>Menu du dirigeant</p></div><div id="sidebar-bottom"></div></div>
+<div id="content-wrap"><div id="sidebar"><div id="sidebar-content">${COLONNE}</div><div id="sidebar-bottom"></div></div>
 <div id="main"><div class="webinfo webinfo-dirigeant webinfo-dirigeant-verif-passif"><h1>Vérification du passif</h1><div class="webinfoContent">
 <div class="verifPassif verifPassifList"><div class="verifPassifGrid"><div class="t-data-grid"><table class="t-data-grid"><thead><tr>${entetes.map(t => `<th><a href="#">${t}</a></th>`).join('')}</tr></thead>
 <tbody>${Array.from({ length: LIGNES }, (_, i) => ligne(i + 1)).join('')}</tbody></table></div></div></div></div></div></div></div></div></body></html>`;
@@ -50,6 +53,8 @@ async function largeur(b, base, w) {
     return {
       feuille: getComputedStyle(q('#header')).backgroundColor === 'rgb(0, 22, 86)' && table.rows.length > 1,
       depasse: Math.max(0, Math.round(droite - main.right)),
+      barre: Math.round(col.height), dessous: Math.round(col.bottom - haut),
+      champs: new Set(tous('#loginform input').map(e => Math.round(centre(e) / 12))).size,
       recouvre: col.top < bas && col.bottom > haut ? Math.max(0, Math.round(droite - col.left)) : 0,
       page: document.documentElement.scrollWidth - innerWidth,
       tableau: Math.round(R(table).width), cache: grille.scrollWidth - grille.clientWidth,
@@ -73,6 +78,10 @@ async function largeur(b, base, w) {
   if (!r.feuille) d.push('surcouche non chargée ou tableau absent');
   if (r.depasse) d.push(`dépasse de ${r.depasse} px`);
   if (r.recouvre) d.push(`recouvre la colonne de ${r.recouvre} px`);
+  // la connexion et le menu restent au-dessus de la liste, en barre basse : 30 créances plus bas, personne ne les trouve
+  if (grand && r.dessous > 0) d.push('connexion et menu tombés sous la liste');
+  if (grand && r.barre > 130) d.push(`barre de connexion de ${r.barre} px de haut`);
+  if (w >= 1000 && r.champs > 1) d.push('champs de connexion sur plusieurs lignes');
   if (r.page > 0) d.push(`page plus large que l'écran de ${r.page} px`);
   // au pire sept liens de tri sur trois rangées de 44 px, la hauteur qu'il faut au doigt
   if (!grand && r.titres > 140) d.push(`titres de colonnes : ${r.titres} px au-dessus des fiches`);
