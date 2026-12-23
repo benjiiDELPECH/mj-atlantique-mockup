@@ -59,6 +59,7 @@ async function largeur(b, base, w) {
       page: document.documentElement.scrollWidth - innerWidth,
       tableau: Math.round(R(table).width), cache: grille.scrollWidth - grille.clientWidth,
       utile: Math.round(R(q('#content-wrap')).width - parseFloat(cadre.paddingLeft) - parseFloat(cadre.paddingRight)),
+      marge: Math.round(Math.max(R(table).left, innerWidth - R(table).right)),
       montants: tous('.creancemonDeclare li').filter(e => lignes(e) > 1).length,
       fichiers: tous('a.apj').filter(e => lignes(e) > 1).length,
       reponses: tous('label.reponseLabel').filter(e => { const p = e.previousElementSibling; return Math.abs(centre(p) - Math.min(...textes(e))) > 5 || R(e).left < R(p).right; }).length,
@@ -90,6 +91,7 @@ async function largeur(b, base, w) {
   if (r.reponses) d.push(`${r.reponses} réponses séparées de leur bouton`);
   if (r.bandeau) d.push(`photo de ${r.bandeau} px au-dessus du tableau`);
   if (grand && r.tableau < r.utile - 1) d.push(`tableau de ${r.tableau} px pour ${r.utile} px disponibles`);
+  if (w >= 1000 && r.marge > 24) d.push(`${r.marge} px de marge entre le tableau et le bord de l'écran`);
   if (w >= 1440 && r.fichiers) d.push(`${r.fichiers} noms de fichiers coupés`);
   if (w >= 1200 && r.vide > 130) d.push(`ligne trop haute : ${r.vide} px`);
   if (w >= 1200 && !entete) d.push("l'en-tête disparaît quand on descend");
@@ -101,7 +103,7 @@ async function largeur(b, base, w) {
 (async () => {
   const base = process.argv[2].replace(/\/$/, '');
   const b = await chromium.launch();
-  const defauts = await Promise.all([390, 667, 844, 932, 1024, 1199, 1200, 1280, 1366, 1440, 1920].map(w => largeur(b, base, w)));
+  const defauts = await Promise.all([390, 667, 844, 932, 1024, 1199, 1200, 1280, 1366, 1440, 1800, 1920, 2560].map(w => largeur(b, base, w)));
   // impression : la feuille sort en paysage (largeur > hauteur dans le PDF)
   const pg = await b.newPage(); await pg.setContent(page(base), { waitUntil: 'networkidle' });
   const pdf = (await pg.pdf({ preferCSSPageSize: true })).toString('latin1');

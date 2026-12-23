@@ -1,5 +1,5 @@
-// Vitrine en paysage : les trois pages publiques prennent l'écran (1600 px au plus, comme l'ancien
-// site), sans déborder, et aucune section ne laisse sa moitié droite vide sur un écran d'ordinateur.
+// Vitrine en paysage : les trois pages publiques vont d'un bord à l'autre de l'écran, comme l'ancien
+// site, sans déborder, et aucune section ne laisse sa moitié droite vide sur un écran d'ordinateur.
 // La longueur des lignes est tenue par vitrine-lignes.cjs.
 // Usage : node vitrine-paysage.cjs <base>   rc=1 au premier défaut
 const { chromium } = require('playwright');
@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
 (async () => {
   const base = process.argv[2].replace(/\/$/, '');
   const b = await chromium.launch(); let ko = 0;
-  await Promise.all(['/', '/etude', '/contact'].flatMap(u => [390, 1024, 1280, 1440, 1800, 1920].map(async w => {
+  await Promise.all(['/', '/etude', '/contact'].flatMap(u => [390, 1024, 1280, 1440, 1800, 1920, 2560].map(async w => {
     const pg = await b.newPage({ viewport: { width: w, height: 900 } });
     await pg.goto(base + u, { waitUntil: 'networkidle' });
     const r = await pg.evaluate(() => {
@@ -31,7 +31,7 @@ const { chromium } = require('playwright');
         }),
       };
     });
-    const d = [], attendu = Math.min(w, 1600);
+    const d = [], attendu = w;
     if (r.deborde > 0) d.push(`page plus large que l'écran de ${r.deborde} px`);
     if (!r.cadres.length || !r.sections.length) d.push('aucune section trouvée');
     const etroits = r.cadres.filter(x => x < attendu - 1);

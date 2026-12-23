@@ -16,15 +16,15 @@
 }
 
 /* 1. Page */
-html{ -webkit-text-size-adjust:100%; }
+html{ -webkit-text-size-adjust:100%; background:var(--mj-navy-d); } /* le pied de page descend jusqu'au bas de l'écran */
 body{ background:var(--mj-soft) !important; margin:0 !important; font:15px/1.6 var(--mj-sans) !important; color:var(--mj-ink) !important; text-align:left !important; }
-#wrap{ width:auto !important; max-width:1600px; margin:0 auto !important; background:#fff !important; box-shadow:0 1px 4px rgba(0,22,86,.10); }
+#wrap{ width:auto !important; max-width:none; margin:0 !important; background:#fff !important; }
 #top-bg{ display:none !important; }
-#content-wrap{ width:auto !important; margin:0 !important; padding:0 32px 8px !important; overflow:hidden; }
+#content-wrap{ width:auto !important; margin:0 !important; padding:0 24px 8px !important; overflow:hidden; }
 
 /* 2. En-tête */
 #header{ width:auto !important; background:var(--mj-navy) !important; border-bottom:2px solid var(--mj-gold); color:#fff; }
-#header-content{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px; padding:26px 32px !important; }
+#header-content{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 24px; padding:26px 24px !important; }
 #header-content > p{ display:none; }
 #header-title{ margin:0 !important; padding:0 !important; line-height:1.25 !important; }
 #header-title br{ display:none; }
@@ -178,7 +178,7 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
 }
 
 /* 9. Pied de page */
-#footer-wrap{ width:auto !important; clear:both; margin:36px 0 0 !important; padding:22px 32px !important; background:var(--mj-navy-d) !important; box-sizing:border-box; text-align:center !important; }
+#footer-wrap{ width:auto !important; clear:both; margin:36px 0 0 !important; padding:22px 24px !important; background:var(--mj-navy-d) !important; box-sizing:border-box; text-align:center !important; }
 #footer-bottom{ width:auto !important; margin:0 !important; border:0 !important; }
 #footer-wrap, #footer-wrap *{ color:#d3daea !important; font-style:normal !important; text-align:center !important; }
 #footer-wrap a{ color:#fff !important; text-decoration:underline !important; font-weight:600; }
@@ -626,14 +626,15 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
 #main .displayinfo:not(.warn){ width:fit-content !important; max-width:100%; box-sizing:border-box; }
 #main .displayinfo:not(.warn) .infocontent{ font-size:15px !important; }
 
-/* 15. Toutes les pages en paysage (demande de l'étude, décembre 2026) : la page prend l'écran, 1600 px
-   au plus. Une ligne de texte étirée sur cette largeur ne se lit plus : le texte passe sur deux colonnes
-   de 50 à 75 caractères, chaque partie sous son titre. La connexion reste en haut à droite. */
+/* 15. Toutes les pages en paysage (demande de l'étude, décembre 2026) : la page va d'un bord à
+   l'autre de l'écran. Une ligne de texte étirée sur cette largeur ne se lit plus : le texte passe sur deux colonnes
+   de 50 à 75 caractères, chaque partie sous son titre ; une page de quelques lignes
+   (moins de huit paragraphes) reste d'un seul tenant. La connexion reste en haut à droite. */
 @media (min-width:1280px){
-  #main .webinfo .webinfoContent:has(> p):not(:has(table, form, input)){ columns:2; column-gap:48px; }
-  #main .webinfo .webinfoContent:has(> p):not(:has(table, form, input)) h2{ column-span:all; }
-  #main .webinfo .webinfoContent:has(> p):not(:has(table, form, input)) h3{ break-after:avoid; }
-  #main .webinfo .webinfoContent:has(> p):not(:has(table, form, input)) :is(p, ul, ol, li, h3, img){ break-inside:avoid; }
+  #main .webinfo .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)){ columns:2; column-gap:48px; }
+  #main .webinfo .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)) h2{ column-span:all; }
+  #main .webinfo .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)) h3{ break-after:avoid; }
+  #main .webinfo .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)) :is(p, ul, ol, li, h3, img){ break-inside:avoid; }
 }
 /* Page Étude, coordonnées : La Rochelle à gauche, Perpignan à droite, dès que les adresses mail tiennent
    sur une ligne. Le service est à gauche, l'adresse au bord droit : les espaces de remplissage se partagent
@@ -650,4 +651,13 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
 }
 @media (min-width:1440px){
   #main #actif TABLE.t-data-grid TBODY, #main #reprise TABLE#actifReprise TBODY{ grid-template-columns:repeat(3, minmax(0,1fr)) !important; }
+}
+/* Plus l'écran est large, plus il y a de colonnes : jamais de lignes plus longues, jamais de bande vide.
+   La page Étude garde ses deux colonnes : une par ville. */
+@media (min-width:1720px){
+  #main .webinfo:not(#info1594) .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)){ columns:3; }
+}
+@media (min-width:2200px){
+  #main .webinfo:not(#info1594) .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)){ columns:4; }
+  #main #actif TABLE.t-data-grid TBODY, #main #reprise TABLE#actifReprise TBODY{ grid-template-columns:repeat(4, minmax(0,1fr)) !important; }
 }
