@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 (async () => {
   const base = process.argv[2].replace(/\/$/, '');
   const b = await chromium.launch(); let ko = 0;
-  await Promise.all(['/', '/etude', '/contact'].flatMap(u => [390, 1024, 1440].map(async w => {
+  await Promise.all(['/', '/etude', '/contact'].flatMap(u => [390, 1024, 1280, 1440, 1800, 1920].map(async w => {
     const pg = await b.newPage({ viewport: { width: w, height: 800 } });
     await pg.goto(base + u, { waitUntil: 'networkidle' });
     // Réponses repliées (foire aux questions) : ouvertes avant la mesure, sinon jamais contrôlées.
