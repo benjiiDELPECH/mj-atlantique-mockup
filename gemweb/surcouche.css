@@ -579,7 +579,7 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
 @media (min-width:1200px){
   #content-wrap:has(.webinfo-dirigeant-verif-passif), #main .webinfo-dirigeant-verif-passif div.t-data-grid{ overflow:visible; }
   #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TH{ position:sticky; top:0; z-index:2; }
-  #main .webinfo-dirigeant-verif-passif td.creancerefCreancier{ min-width:160px; box-sizing:border-box; }
+  #main .webinfo-dirigeant-verif-passif td:is(.creancerefCreancier, .creancecivNomComplet){ width:12%; min-width:160px; box-sizing:border-box; }
 }
 @media (min-width:1366px){ #main .webinfo-dirigeant-verif-passif td.pj{ min-width:290px; box-sizing:border-box; } }
 /* téléphone : une zone de 44 px de haut par réponse pour le doigt ; les titres de colonnes, inutiles

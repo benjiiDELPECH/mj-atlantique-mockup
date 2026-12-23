@@ -11,7 +11,7 @@ const reponse = (i, t) => `<input type="radio" name="r${i}"><label class="repons
 const ligne = i => `<tr class="${i % 2 ? 'pair' : 'impair'}">
   <td class="creanceidNumero">${i}</td>
   <td class="creancerefCreancier"><ul>${li('Réf. créancier', 'EXEMPLE-2026-000' + i)}${li('Nature', 'Prestations de services')}</ul></td>
-  <td class="creancecivNomComplet"><ul><li>SOCIÉTÉ EXEMPLE NUMÉRO ${i}</li><li>12 rue de l'Exemple</li></ul></td>
+  <td class="creancecivNomComplet"><ul><li>SOCIÉTÉ EXEMPLE NUMÉRO ${i}</li><li>12 rue de l'Exemple</li><li>17000 LA ROCHELLE</li></ul></td>
   <td class="creancemonDeclare"><ul>${li('Privilégié échu', '12 345,67 €')}${li('Chirographaire échu', '1 123 456,78 €')}</ul></td>
   <td class="verifPassifobservation"><ul>${li('Observation', 'Montant à vérifier avec les factures du dernier trimestre')}</ul></td>
   <td class="pj"><ul><li><a class="apj pdf" href="#">declaration_creance_exemple_${i}.pdf</a></li></ul></td>
