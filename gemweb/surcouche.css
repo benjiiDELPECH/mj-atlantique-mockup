@@ -536,20 +536,77 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
   #footer-wrap p{ line-height:2.1; }
 }
 
-/* 13. Vérification du passif par le dirigeant (demande de l'étude, décembre 2026) : la liste des
-   créances est large, la page s'élargit pour elle seule. La colonne de droite reste à sa place dès
-   que l'écran le permet, sinon elle passe dessous. Un tableau encore trop large défile dans son
-   cadre au lieu de recouvrir la colonne. Sur téléphone, les fiches de la section 10 ne changent pas. */
+/* 13. Vérification du passif par le dirigeant, en paysage (demande de l'étude, décembre 2026).
+   Page de travail : le tableau prend toute la largeur, la colonne de droite passe dessous, la photo
+   disparaît. Un tableau encore trop large défile dans son cadre, il ne recouvre jamais rien. */
 #wrap:has(.webinfo-dirigeant-verif-passif){ max-width:1600px; }
-#main .webinfo-dirigeant-verif-passif div.t-data-grid{ overflow-x:auto; }
-#main .webinfo-dirigeant-verif-passif a.apj{ overflow-wrap:anywhere; }
+#wrap:has(.webinfo-dirigeant-verif-passif) #imageBandeauContainer{ display:none !important; }
+
+/* une ligne = une créance : même police partout, libellés discrets, valeurs lisibles */
+#main .webinfo-dirigeant-verif-passif TABLE.t-data-grid,
+#main .webinfo-dirigeant-verif-passif TABLE.t-data-grid :is(td, li, label, a){ font-family:var(--mj-sans) !important; font-size:14px !important; line-height:1.5 !important; }
+#main .webinfo-dirigeant-verif-passif TABLE.t-data-grid{ border:0 !important; font-variant-numeric:tabular-nums; }
+#main .webinfo-dirigeant-verif-passif TABLE.t-data-grid TBODY TD :is(ul, li){ margin:0 !important; padding:0 !important; }
+#main .webinfo-dirigeant-verif-passif TABLE.t-data-grid TBODY TD label{ color:var(--mj-mid); font-weight:400; }
+#main .webinfo-dirigeant-verif-passif td.creancecivNomComplet li:first-child{ font-weight:600; }
+#main .webinfo-dirigeant-verif-passif td.creancemonDeclare li{ display:flex; justify-content:flex-end; gap:4px; white-space:nowrap; font-weight:600; }
+#main .webinfo-dirigeant-verif-passif td.creancemonDeclare li label{ float:none; width:auto !important; margin:0 auto 0 0 !important; padding:0 12px 0 0 !important; }
+
+/* pièces jointes : le nom porte déjà le type du fichier */
+#main .webinfo-dirigeant-verif-passif td a.apj{ align-items:flex-start; gap:8px; min-height:0; padding:0 !important; overflow-wrap:anywhere; }
+#main .webinfo-dirigeant-verif-passif td a.apj::before{ display:none; }
+#main .webinfo-dirigeant-verif-passif td a.apj::after{ margin-top:3px; }
+
+/* réponses : le bouton et son texte sur la même ligne */
+#main .webinfo-dirigeant-verif-passif input[type="radio"]{ width:16px; height:16px; margin:3px 8px 0 0; vertical-align:top; accent-color:var(--mj-navy); }
+#main .webinfo-dirigeant-verif-passif div.t-beaneditor label.reponseLabel{ display:inline-block; width:calc(100% - 28px) !important; margin:0 0 4px !important; vertical-align:top; color:var(--mj-ink); font-weight:400; cursor:pointer; }
+
 @media (min-width:861px){
-  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid{ min-width:860px; }
-  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid TBODY TD{ padding:9px 8px !important; }
-}
-@media (min-width:861px) and (max-width:1213px){
   #content-wrap:has(.webinfo-dirigeant-verif-passif){ display:flex; flex-direction:column; }
   #content-wrap:has(.webinfo-dirigeant-verif-passif)::after{ display:none; }
   #content-wrap:has(.webinfo-dirigeant-verif-passif) #main{ order:1; float:none !important; width:100% !important; }
-  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar{ order:2; float:none !important; width:auto !important; }
+  #content-wrap:has(.webinfo-dirigeant-verif-passif) #sidebar{ order:2; float:none !important; width:360px !important; }
+  #main .webinfo-dirigeant-verif-passif div.t-data-grid{ overflow-x:auto; }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid{ width:100% !important; min-width:940px; }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TH{ padding:12px 10px; background:var(--mj-navy) !important; }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid TBODY TD{ padding:12px 10px !important; border-left:0 !important; border-right:0 !important; vertical-align:top; }
+  #main .webinfo-dirigeant-verif-passif td.creancemonDeclare{ width:1px; }
+  #main .webinfo-dirigeant-verif-passif td:has(label.reponseLabel){ min-width:186px; }
+  #main .webinfo-dirigeant-verif-passif td.pj{ min-width:136px; box-sizing:border-box; }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid TBODY TR:hover TD{ background:#e8eef9; }
 }
+/* assez large pour tout montrer : l'en-tête reste visible quand on descend dans la liste */
+@media (min-width:1200px){
+  #content-wrap:has(.webinfo-dirigeant-verif-passif), #main .webinfo-dirigeant-verif-passif div.t-data-grid{ overflow:visible; }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TH{ position:sticky; top:0; z-index:2; }
+  #main .webinfo-dirigeant-verif-passif td.creancerefCreancier{ min-width:160px; box-sizing:border-box; }
+}
+@media (min-width:1366px){ #main .webinfo-dirigeant-verif-passif td.pj{ min-width:290px; box-sizing:border-box; } }
+/* téléphone : une zone de 44 px de haut par réponse pour le doigt ; les titres de colonnes, inutiles
+   au-dessus de fiches, ne restent que s'ils servent à trier, en ligne discrète comme sur les actifs */
+@media (max-width:860px){
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid :is(THEAD, TH):not(:has(a)){ display:none !important; }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TR{ align-items:center; gap:0 16px; padding:0 0 6px; background:none !important; border-bottom:1px solid var(--mj-line); }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TR::before{ content:"Trier par :"; font:14px/1.5 var(--mj-sans); color:var(--mj-mid); }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TH{ padding:0; background:none !important; }
+  #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TH, #main .webinfo-dirigeant-verif-passif TABLE.t-data-grid THEAD TH *{ color:var(--mj-navy-l) !important; font-weight:400; }
+  #main .webinfo-dirigeant-verif-passif input[type="radio"]{ margin-top:14px; }
+  #main .webinfo-dirigeant-verif-passif div.t-beaneditor label.reponseLabel{ padding:11px 0 !important; margin:0 !important; }
+  #main .webinfo-dirigeant-verif-passif td a.apj{ padding:11px 0 !important; }
+}
+/* impression : feuille en paysage pour cette page seulement */
+@page mj-paysage{ size:A4 landscape; margin:10mm; }
+@media print{ #wrap:has(.webinfo-dirigeant-verif-passif){ page:mj-paysage; } }
+
+/* 14. Longueur des lignes de texte : 50 à 75 caractères (règle Baymard), sur toutes les pages.
+   La largeur suit la taille des lettres (em). Les textes mis en petit à la main dans l'éditeur
+   (12 à 14 px) reprennent la taille normale. Les tableaux gardent leur propre largeur. */
+#main p:not(table *), #main .webinfoContent li:not(table *), #plan p{ max-width:30em; }
+#main .webinfo p:not(table *), #main .webinfoContent li:not(table *), #plan p{ font-size:16px; text-wrap:pretty; }
+/* page Étude : adresses mail alignées par des espaces, et ligne d'étoiles en séparateur ; ne pas les couper */
+#main .webinfo-etude p:has(> span[style*="font-size: medium"]:first-child){ max-width:37em; }
+#main .webinfo-etude p.MsoHeader:not(:has(*)){ white-space:nowrap; overflow:hidden; }
+#main .webinfoContent :is([style*="font-size: 12px"], [style*="font-size:12px"], [style*="font-size: 13px"], [style*="font-size:13px"], [style*="font-size: 14px"], [style*="font-size:14px"], [style*="size: small"], [style*="x-small"]):not(table *){ font-size:16px !important; }
+#main .infocontent, #main div.t-beaneditor .warning{ max-width:30em; }
+#main .displayinfo:not(.warn){ width:fit-content !important; max-width:100%; box-sizing:border-box; }
+#main .displayinfo:not(.warn) .infocontent{ font-size:15px !important; }
