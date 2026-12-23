@@ -27,7 +27,8 @@ const MAIN = [
 (async () => {
   const base = process.argv[2].replace(/\/$/, '');
   const b = await chromium.launch(); let ko = 0;
-  const cas = [390, 1024, 1280, 1440, 1600, 1800, 2560].flatMap(w => [[w, MAIN, false], [w, bloc('plan', `<p>${T}</p>`), true]]);
+  const COLONNES = bloc('paragraphe en colonnes', `<p>${T}</p>`) + `<p>${T}</p>`.repeat(9);
+  const cas = [390, 1024, 1200, 1268, 1280, 1440, 1600, 1720, 1800, 2200, 2560].flatMap(w => [[w, MAIN, false], [w, COLONNES, false], [w, bloc('plan', `<p>${T}</p>`), true]]);
   const mesures = await Promise.all(cas.map(async ([w, corps, plan]) => {
     const pg = await b.newPage({ viewport: { width: w, height: 800 } });
     await pg.setContent(page(base, corps, plan), { waitUntil: 'networkidle' });

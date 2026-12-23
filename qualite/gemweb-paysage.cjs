@@ -26,7 +26,8 @@ const page = (base, corps) => `<!doctype html><html lang="fr"><head><meta charse
 (async () => {
   const base = process.argv[2].replace(/\/$/, '');
   const b = await chromium.launch(); let ko = 0;
-  const cas = [390, 1024, 1280, 1440, 1800, 1920, 2560].flatMap(w => Object.keys(PAGES).map(k => [w, k]));
+  // 1200 et 1268 : fenêtre qui n'est pas en plein écran, ou navigateur avec une barre latérale
+  const cas = [390, 1024, 1200, 1268, 1280, 1440, 1800, 1920, 2560].flatMap(w => Object.keys(PAGES).map(k => [w, k]));
   const res = await Promise.all(cas.map(async ([w, k]) => {
     const pg = await b.newPage({ viewport: { width: w, height: 900 } });
     await pg.setContent(page(base, PAGES[k]), { waitUntil: 'networkidle' });
@@ -61,7 +62,7 @@ const page = (base, corps) => `<!doctype html><html lang="fr"><head><meta charse
     if (w >= 1024 && !r.connexionADroite) d.push('la connexion n\'est plus en haut à droite');
     if (!r.dessous) d.push('bande grise sous le pied de page quand la page est courte');
     if (k === 'texte court' && r.departs > 1) d.push(`une phrase courte répartie sur ${r.departs} colonnes`);
-    if (w >= 1280 && r.occupe !== null && k !== 'texte court' && r.occupe < 85) d.push(`le texte n'occupe que ${r.occupe} % de la largeur`);
+    if (w >= 1200 && r.occupe !== null && k !== 'texte court' && r.occupe < 85) d.push(`le texte n'occupe que ${r.occupe} % de la largeur`);
     if (w >= 1440 && k === 'annonces' && r.front < 3) d.push(`${r.front} annonces de front (3 attendues)`);
     console.log(d.length ? 'ÉCHEC' : 'ok   ', w, 'px :', k, '| page', r.page, 'px', r.occupe === null ? `, ${r.front} de front` : `, texte sur ${r.occupe} %`, d.join(' ; '));
     ko += d.length;

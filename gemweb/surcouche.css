@@ -629,8 +629,10 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
 /* 15. Toutes les pages en paysage (demande de l'étude, décembre 2026) : la page va d'un bord à
    l'autre de l'écran. Une ligne de texte étirée sur cette largeur ne se lit plus : le texte passe sur deux colonnes
    de 50 à 75 caractères, chaque partie sous son titre ; une page de quelques lignes
-   (moins de huit paragraphes) reste d'un seul tenant. La connexion reste en haut à droite. */
-@media (min-width:1280px){
+   (moins de huit paragraphes) reste d'un seul tenant. La connexion reste en haut à droite.
+   Dès 1200 px, pour les fenêtres qui ne sont pas en plein écran ; plus étroit, les lignes
+   passeraient sous 50 caractères. */
+@media (min-width:1200px){
   #main .webinfo .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)){ columns:2; column-gap:48px; }
   #main .webinfo .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)) h2{ column-span:all; }
   #main .webinfo .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)) h3{ break-after:avoid; }
