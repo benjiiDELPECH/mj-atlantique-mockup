@@ -17,11 +17,16 @@ const PAGES = {
   // page Dirigeant : une seule phrase, entourée de paragraphes vides
   'texte court': `<div class="webinfo"><h1>Titre</h1><div class="webinfoContent"><p>&nbsp;</p><p>&nbsp;</p><p>Demandez votre identifiant au</p><p>Mandataire Judiciaire</p><p>afin d'accéder au dossier.</p><p>&nbsp;</p></div></div>`,
   'texte avec sous-titres': `<div class="webinfo"><h1>Titre</h1><div class="webinfoContent">${p(2)}<section><h2>Première partie</h2><h3>Étapes</h3><ul>${`<li>${T}</li>`.repeat(5)}</ul></section><h2>Deuxième partie</h2>${p(6)}</div></div>`,
+  // accueil : la colonne de droite, plus haute que le texte, laissait un grand vide sous lui
+  accueil: `<div class="webinfo webinfo-accueil"><div class="webinfoContent">${p(10)}</div></div>`,
   annonces: `<div id="actif"><div class="webinfo"><h1>Recherche</h1><div class="webinfoContent"><div class="t-data-grid"><table class="t-data-grid"><thead><tr><th><a href="#">Libellé</a></th></tr></thead><tbody>${Array.from({ length: 9 }, (_, i) => annonce(i)).join('')}</tbody></table></div></div></div></div>`,
 };
+const encadre = t => `<div class="sideBlock"><h1>${t}</h1><div class="sideWarnBlock"><p>${T}</p></div></div>`;
+const menu = (classe, t, n) => `<div class="sideBlock"><div class="${classe}"><h1>${t}</h1></div><ul class="sidemenu">${`<li><a href="#">Maître Exemple, Commissaire de Justice à La Rochelle</a></li>`.repeat(n)}</ul></div>`;
+const DROITE = `<div class="freeInfo"><div id="chart_naf" style="height:300px"></div><p><a href="#">Voir en grand</a></p></div>${encadre('Certification')}${encadre('Questionnaire')}${menu('menuSideTitlerecherche', 'Recherche', 2)}${menu('menuSideTitleLinkLink', 'Liens', 7)}`;
 const page = (base, corps) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>#content-wrap::after{content:"";display:block;clear:both}</style>
 <link rel="stylesheet" href="${base}/gemweb/surcouche.css"></head><body><div id="wrap"><div id="header"><div id="header-content"></div><div id="imageBandeauContainer"></div></div>
-<div id="content-wrap"><div id="sidebar"><div id="sidebar-content">${connexion}</div><div id="sidebar-bottom"></div></div><div id="main">${corps}</div></div><div id="footer-wrap">La Rochelle</div></div></body></html>`;
+<div id="content-wrap"><div id="sidebar"><div id="sidebar-content">${connexion}${corps === PAGES.accueil ? DROITE : ''}</div><div id="sidebar-bottom"></div></div><div id="main">${corps}</div></div><div id="footer-wrap">La Rochelle</div></div></body></html>`;
 
 (async () => {
   const base = process.argv[2].replace(/\/$/, '');
@@ -36,7 +41,10 @@ const page = (base, corps) => `<!doctype html><html lang="fr"><head><meta charse
       const fond = (getComputedStyle(document.querySelector('#imageBandeauContainer')).backgroundImage.match(/url\("(.+?)"\)/) || [])[1];
       const photo = fond ? await new Promise(ok => { const i = new Image(); i.onload = () => ok(i.naturalWidth); i.onerror = () => ok(0); i.src = fond; }) : 0;
       const colonnes = e => new Set([...e.getClientRects()].map(c => Math.round(c.left))).size;
-      const R =e => e.getBoundingClientRect(), q = s => document.querySelector(s), main = R(q('#main')), col = R(q('#sidebar'));
+      const R =e => e.getBoundingClientRect(), q = s => document.querySelector(s), main = R(q('#main')), col = R(q('#loginform'));
+      const blocs = ['.menuSideTitlerecherche', '.menuSideTitleLinkLink'].map(s => q(s)?.closest('.sideBlock')).filter(Boolean).map(R);
+      const reste = [...document.querySelectorAll('#sidebar-content > :is(#loginform, .freeInfo, .sideBlock:not(:has(.sidemenu)))')].map(R);
+      const texte = Math.max(0, ...[...document.querySelectorAll('#main p')].map(e => R(e).bottom));
       const droites = [...document.querySelectorAll('#main :is(p, li)')].flatMap(e => { const z = document.createRange(); z.selectNodeContents(e); return [...z.getClientRects()].map(c => c.right); });
       const cartes = [...document.querySelectorAll('#main tbody tr')].map(R);
       return {
@@ -47,7 +55,9 @@ const page = (base, corps) => `<!doctype html><html lang="fr"><head><meta charse
         page: Math.round(R(q('#wrap')).width), deborde: document.documentElement.scrollWidth - innerWidth,
         occupe: droites.length ? Math.round(100 * (Math.max(...droites) - main.left) / main.width) : null,
         front: cartes.filter(c => Math.abs(c.top - cartes[0].top) < 2).length,
-        connexionADroite: col.left >= main.right - 1 && col.top - main.top < 60,
+        blocs: blocs.length, sousLeTexte: blocs.every(c => c.top >= texte && c.left < main.right - 100),
+        trous: Math.round(Math.max(0, ...reste.slice(1).map((c, i) => c.top - reste[i].bottom))),
+        connexionADroite:col.left >= main.right - 1 && col.top - main.top < 60,
       };
     });
     await pg.close(); return [w, k, r];
@@ -60,7 +70,10 @@ const page = (base, corps) => `<!doctype html><html lang="fr"><head><meta charse
     if (r.coupes) d.push(`${r.coupes} paragraphes ou listes coupés entre deux colonnes`);
     if (r.page < w - 1) d.push(`page de ${r.page} px sur un écran de ${w}`);
     if (w >= 1024 && !r.connexionADroite) d.push('la connexion n\'est plus en haut à droite');
-    if (!r.dessous) d.push('bande grise sous le pied de page quand la page est courte');
+    if (k === 'accueil' && r.blocs !== 2) d.push('« Recherche » et « Liens » introuvables');
+    if (k === 'accueil' && w >= 1200 && !r.sousLeTexte) d.push('« Recherche » et « Liens » ne sont pas sous le texte');
+    if (k === 'accueil' && w >= 1200 && r.trous > 40) d.push(`trou de ${r.trous} px dans la colonne de droite`);
+    if (!r.dessous)d.push('bande grise sous le pied de page quand la page est courte');
     if (k === 'texte court' && r.departs > 1) d.push(`une phrase courte répartie sur ${r.departs} colonnes`);
     if (w >= 1200 && r.occupe !== null && k !== 'texte court' && r.occupe < 85) d.push(`le texte n'occupe que ${r.occupe} % de la largeur`);
     if (w >= 1440 && k === 'annonces' && r.front < 3) d.push(`${r.front} annonces de front (3 attendues)`);

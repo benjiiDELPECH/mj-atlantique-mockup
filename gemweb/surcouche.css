@@ -663,3 +663,22 @@ DIV.t-data-grid-pager SPAN.current{ background:var(--mj-navy) !important; color:
   #main .webinfo:not(#info1594) .webinfoContent:has(> p:nth-of-type(8)):not(:has(table, form, input)){ columns:4; }
   #main #actif TABLE.t-data-grid TBODY, #main #reprise TABLE#actifReprise TBODY{ grid-template-columns:repeat(4, minmax(0,1fr)) !important; }
 }
+
+/* 16. Accueil : la colonne de droite descendait bien plus bas que le texte et laissait un grand vide
+   sous lui. « Recherche » et « Liens » passent sous le texte, sur toute la largeur ; la connexion, le
+   graphique et les deux encadrés restent à droite. La huitième ligne de la grille absorbe la différence de
+   hauteur entre le texte et la colonne de droite : les blocs de droite restent collés entre eux. */
+@media (min-width:1200px){
+  #content-wrap:has(#main .webinfo-accueil){ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)) 250px; grid-template-rows:repeat(7, auto) 1fr auto; column-gap:40px; padding-top:26px !important; }
+  #content-wrap:has(#main .webinfo-accueil)::after{ display:none; }
+  #content-wrap:has(#main .webinfo-accueil) :is(#sidebar, #sidebar-content){ display:contents; }
+  #content-wrap:has(#main .webinfo-accueil) :is(#sidebar-content > *, #sidebar-bottom){ grid-column:4; min-width:0; }
+  #content-wrap:has(#main .webinfo-accueil) #main{ grid-column:1 / 4; grid-row:1 / 9; width:auto !important; padding-top:0 !important; }
+  #content-wrap:has(#main .webinfo-accueil) #sidebar-content > .sideBlock:has(> .menuSideTitlerecherche){ grid-column:1; grid-row:9; }
+  #content-wrap:has(#main .webinfo-accueil) #sidebar-content > .sideBlock:has(> .menuSideTitleLinkLink){ grid-column:2 / -1; grid-row:9; }
+  #content-wrap:has(#main .webinfo-accueil) .menuSideTitleLinkLink + ul.sidemenu{ columns:3; column-gap:40px; }
+  #content-wrap:has(#main .webinfo-accueil) .menuSideTitleLinkLink + ul.sidemenu li{ break-inside:avoid; }
+}
+@media (min-width:1600px){
+  #content-wrap:has(#main .webinfo-accueil){ grid-template-columns:repeat(3, minmax(0,1fr)) 320px; }
+}
